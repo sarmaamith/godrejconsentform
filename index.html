@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Request Quote - Alfodet XL-46 (L16)</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f3f3f3;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.quote-modal{
+
+    width:100%;
+    max-width:1300px;
+
+    background:#f5f5f5;
+
+    padding:40px;
+
+    border-radius:8px;
+
+    position:relative;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.12);
+}
+
+.close-btn{
+
+    position:absolute;
+
+    right:25px;
+    top:20px;
+
+    font-size:42px;
+
+    cursor:pointer;
+
+    color:#111;
+}
+
+.title{
+
+    font-size:32px;
+
+    color:#444;
+
+    line-height:1.4;
+
+    margin-bottom:8px;
+}
+
+.product-name{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:#444;
+
+    margin-bottom:50px;
+}
+
+.form-group{
+
+    margin-bottom:28px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+
+    border:none;
+
+    border-bottom:2px solid #d5d5d5;
+
+    background:transparent;
+
+    padding:12px 0;
+
+    font-size:22px;
+
+    color:#333;
+
+    outline:none;
+}
+
+.form-group textarea{
+
+    min-height:90px;
+
+    resize:vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+    border-bottom-color:#555;
+}
+
+.submit-row{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-top:40px;
+}
+
+.submit-btn{
+
+    min-width:220px;
+
+    height:76px;
+
+    border:2px solid #bcbcbc;
+
+    background:#f8f8f8;
+
+    border-radius:40px;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+
+    background:#222;
+
+    color:#fff;
+}
+
+.success{
+
+    display:none;
+
+    margin-top:20px;
+
+    color:green;
+
+    font-size:18px;
+}
+
+@media(max-width:768px){
+
+    .quote-modal{
+
+        padding:25px;
+    }
+
+    .title{
+
+        font-size:22px;
+    }
+
+    .product-name{
+
+        font-size:32px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea{
+
+        font-size:18px;
+    }
+
+    .submit-btn{
+
+        width:100%;
+    }
+}
+
+/* ==========================================
+   CONSENT BANNER
+========================================== */
+
+.consent-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.consent-popup{
+    width:650px;
+    max-width:95%;
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+
+.consent-header{
+    padding:16px 20px;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.consent-title{
+    font-size:18px;
+    font-weight:700;
+    color:#4169e1;
+}
+
+.consent-close{
+    cursor:pointer;
+    font-size:22px;
+}
+
+.consent-body{
+    padding:25px;
+    max-height:420px;
+    overflow-y:auto;
+    text-align:center;
+    line-height:1.6;
+}
+
+.consent-body h3{
+    margin-bottom:20px;
+}
+
+.consent-footer{
+    border-top:1px solid #ddd;
+    padding:15px;
+}
+
+.consent-question{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.consent-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.consent-btn{
+    flex:1;
+    height:45px;
+    border:none;
+    border-radius:4px;
+    background:#264a9f;
+    color:#fff;
+    cursor:pointer;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="quote-modal">
+
+    <span class="close-btn">&times;</span>
+
+    <div class="title">
+        You are requesting a quote for
+    </div>
+
+    <div class="product-name">
+        Alfodet XL-46 (L16)
+    </div>
+
+    <form id="quoteForm">
+
+        <div class="form-group">
+            <input
+                type="text"
+                name="name"
+                placeholder="Name"
+            >
+        </div>
+
+        <div class="form-group">
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+            >
+        </div>
+
+        <div class="form-group">
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Phone Number"
+            >
+        </div>
+
+        <div class="form-group">
+            <input
+                type="text"
+                name="company"
+                placeholder="Company"
+            >
+        </div>
+
+        <div class="form-group">
+            <input
+                type="text"
+                name="state"
+                placeholder="State / Province / Region"
+            >
+        </div>
+
+        <div class="form-group">
+            <select name="country">
+
+                <option value="India">
+                    India
+                </option>
+
+                <option value="USA">
+                    USA
+                </option>
+
+                <option value="Singapore">
+                    Singapore
+                </option>
+
+                <option value="United Arab Emirates">
+                    United Arab Emirates
+                </option>
+
+            </select>
+        </div>
+
+        <div class="form-group">
+
+            <textarea
+                name="message"
+                maxlength="255"
+                placeholder="Message (max 255 characters)"
+            ></textarea>
+
+        </div>
+
+        <div class="submit-row">
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Submit
+            </button>
+
+        </div>
+
+        <div
+            id="success"
+            class="success"
+        >
+            Quote request submitted successfully.
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+const quoteForm =
+    document.getElementById('quoteForm');
+
+quoteForm.addEventListener(
+    'submit',
+    function(e){
+
+        e.preventDefault();
+
+        document
+        .getElementById('consentOverlay')
+        .style.display='flex';
+    }
+);
+
+document
+.querySelector('.close-btn')
+.addEventListener(
+    'click',
+    function(){
+
+        alert('Close button clicked');
+    }
+);
+
+</script>
+
+<div id="consentOverlay" class="consent-overlay">
+
+    <div class="consent-popup">
+
+        <div class="consent-header">
+
+            <div class="consent-title">
+                CONSENT NOTICE
+            </div>
+
+            <div id="consentClose" class="consent-close">
+                ×
+            </div>
+
+        </div>
+
+        <div class="consent-body">
+
+            <h3>
+                Godrej Industries (UAT) is seeking your consent for
+                Customer Lead Signup
+            </h3>
+
+            <p>
+                Your consents under this would be used to capture and
+                manage customer enquiries, assign and track leads in CRM,
+                schedule site visits, and enable automated and manual
+                communications for follow-ups, updates, reminders and
+                campaign messaging.
+            </p>
+
+            <br>
+
+            <p>
+                To continue with your application, please review and
+                provide consent for the following purposes.
+            </p>
+
+        </div>
+
+        <div class="consent-footer">
+
+            <div class="consent-question">
+                Do you agree to provide consent?
+            </div>
+
+            <div class="consent-buttons">
+
+                <button
+                    type="button"
+                    id="consentNo"
+                    class="consent-btn">
+                    No
+                </button>
+
+                <button
+                    type="button"
+                    id="consentYes"
+                    class="consent-btn">
+                    Yes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    
+
+</body>
+</html>
+
+
+
+
